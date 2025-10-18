@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TVIris</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #6C63FF;
+      --secondary: #FF6584;
+      --dark: #2D3748;
+      --light: #F7FAFC;
+      --gray: #718096;
+      opacity:0.5
+      b;
+    }
+    .element {
+    background: #D9D9D9;
+    opacity: 0.5;
+}
+    
+    body {
+      font-family: 'Lora', serif;
+      font-size: 18px;
+      margin: 0;
+      color: var(--dark);
+      line-height: 1.6;
+    }
+    
+    h1, h2, h3, h4 {
+      font-family: 'Roboto', sans-serif;
+      font-weight: 700;
+      margin: 0 0 1rem;
+    }
+    
+    a {
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+    
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    
+   
+    
+    .banner::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100px;
+      background: linear-gradient(to top, white, transparent);
+    }
+    
+    .banner-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: white;
+      padding: 2rem 0;
+    }
+    
+    .banner h1 {
+      font-size: 3.5rem;
+      font-weight: 900;
+      margin-bottom: 1rem;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      animation: fadeInUp 1s ease;
+    }
+    
+    .banner h2 {
+      font-size: 1.5rem;
+      font-weight: 300;
+      max-width: 700px;
+      margin: 0 auto 2.5rem;
+      opacity: 0.95;
+      animation: fadeInUp 1s 0.3s ease both;
+    }
+    .banner {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: 
+      linear-gradient(-225deg, rgba(108, 99, 255, 0.5) 0%, rgba(255, 101, 132, 0.5) 100%),
+      url('background.png') center/cover no-repeat;
+      background-attachment: fixed;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn {
+      display: inline-block;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      font-family: 'Roboto', sans-serif;
+      font-weight: 500;
+      font-size: 1.1rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary {
+      background: white;
+      color: var(--primary);
+      box-shadow: 0 10px 30px rgba(108, 99, 255, 0.3);
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px rgba(108, 99, 255, 0.4);
+    }
+    
+   
+    .features {
+      padding: 8rem 0;
+      background: var(--light);
+    }
+    
+    .section-title {
+      text-align: center;
+      margin-bottom: 5rem;
+    }
+    
+    .section-title h2 {
+      font-size: 2.5rem;
+      color: var(--dark);
+      position: relative;
+      display: inline-block;
+    }
+    
+    .section-title h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+    
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 3rem;
+    }
+    
+    .feature-card {
+      background: white;
+      padding: 2.5rem;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+    
+    .feature-icon {
+      width: 80px;
+      height: 80px;
+      background: rgba(108, 99, 255, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+    }
+    
+    .feature-icon i {
+      font-size: 2rem;
+      color: var(--primary);
+    }
+    
+    .feature-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    
+    .feature-card p {
+      color: var(--gray);
+      margin: 0;
+    }
+    
+    
+    .workflow {
+      padding: 8rem 0;
+    }
+    
+    .workflow-steps {
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+      margin-top: 5rem;
+    }
+    
+    .workflow-steps::before {
+      content: '';
+      position: absolute;
+      top: 40px;
+      left: 50px;
+      right: 50px;
+      height: 4px;
+      background: var(--primary);
+      z-index: 1;
+    }
+    
+    .step {
+      width: 25%;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .step-number {
+      width: 80px;
+      height: 80px;
+      background: white;
+      border: 4px solid var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Roboto', sans-serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin: 0 auto 1.5rem;
+    }
+    
+    
+    .footer {
+      background: var(--dark);
+      color: white;
+      padding: 4rem 0 2rem;
+      text-align: center;
+    }
+
+    .backgroud {
+      color: #2D3748;
+       background-image: 
+        linear-gradient(-225deg, rgba(109, 101, 255, 0.8) 0%, rgba(255, 98, 129, 0.8) 100%),
+        url('images/background.png'); 
+    
+    }
+    
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    
+    .footer-links a {
+      color: rgba(255,255,255,0.7);
+    }
+    
+    .footer-links a:hover {
+      color: white;
+    }
+    
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    
+    @media (max-width: 768px) {
+      .banner h1 {
+        font-size: 2.5rem;
+      }
+      
+      .workflow-steps {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .step {
+        width: 100%;
+        margin-bottom: 3rem;
+      }
+      
+      .workflow-steps::before {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+
+  <nav style="position: fixed; top: 0; left: 0; right: 0; z-index: 10; padding: 1rem 0; transition: all 0.3s ease;">
+    <div class="container">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <a href="#" style="font-family: 'Roboto', sans-serif; font-weight: 700; font-size: 1.5rem; color: rgb(255, 0, 179);">TVIris</a>
+        <div>
+          <a href="#features" style="color: rgb(255, 0, 212); margin-left: 2rem; opacity: 0.9;">Fonctions</a>
+          <a href="#workflow" style="color: rgb(255, 0, 212); margin-left: 2rem; opacity: 0.9;">Process</a>
+          <a href="#" style="color: rgb(255, 0, 212); margin-left: 2rem; opacity: 0.9;">Pricing</a>
+          <a href="#" style="color: rgb(255, 0, 212); margin-left: 2rem; opacity: 0.9;">Log in</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="banner">
+    <div class="container">
+      <div class="banner-content">
+        <h1>Unleash the Color Potential of Animation Creation!</h1>
+        <h2>TVIris: Transform line drafts into vibrant animations, saving 80% of coloring time.</h2>
+        <a href="#" class="btn btn-primary">Apply Now!</a>
+      </div>
+    </div>
+  </div>
+  
+  
+
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-title">
+        <h2>WHY Choosse TVIris？</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <h3>AI Intelligent Recognition</h3>
+          <p>TVI can automatically identify closed areas and character boundaries in line drafts, accurately fill colors,reducing 90% of manual work.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-palette"></i>
+          </div>
+          <h3>Styled Color Matching</h3>
+          <p>TVI comes with over 20 animation-style color schemes, supports custom color libraries, and maintains color consistency for characters.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-film"></i>
+          </div>
+          <h3>Batch Frame Processing</h3>
+          <p>TVI supports continuous coloring of multiple frames, automatically matches colors between preceding and following frames, and makes the animation production process smoother.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-sliders-h"></i>
+          </div>
+          <h3>Fine Adjustment</h3>
+          <p>TVI have an intuitive color adjustment panel that supports partial color modification, brightness adjustment, and gradient filling.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="workflow" id="workflow">
+    <div class="container">
+      <div class="section-title">
+        <h2>Simple 3 Steps to Complete your Coloring!</h2>
+      </div>
+      <div class="workflow-steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3>Upload your Line Drafts</h3>
+          <p>TVI supports multiple formats such as PSD and PNG, and allows batch import of multi-frame animation original drafts.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3>Select your Style</h3>
+          <p>You can choose a style from preset templates or upload custom color configurations.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3>Generate & Adjust</h3>
+          <p>AIAfter TVI automatically finishes coloring, you can make partial fine-tuning and export the final product with one click.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <div style="background: var(--primary); color: white; padding: 6rem 0; text-align: center;">
+    <div class="container">
+      <h2 style="font-size: 2rem; margin-bottom: 2rem;">Ready to acclerate your animation production?</h2>
+      <a href="#" class="btn" style="background: white; color: var(--primary);">Les TRY for FREE!</a>
+      <p style="margin-top: 1.5rem; opacity: 0.9;"> · free in 14 days · you can canel it anytime you want</p>
+    </div>
+  </div>
+
+
+  <div
+	data-heyform-id="M6AyvSSk"
+	data-heyform-type="standard"
+	data-heyform-custom-url="https://heyform.net/f/M6AyvSSk"
+	data-heyform-width-type="%"
+	data-heyform-width="100"
+	data-heyform-height-type="px"
+	data-heyform-height="500"
+	data-heyform-auto-resize-height="true"
+>
+  
+</div>
+<script src="https://www.unpkg.com/@heyform-inc/embed@latest/dist/index.umd.js"></script>
+
+<footer class="footer">
+    <div class="container">
+      <h3 style="font-size: 1.5rem;">TVIris</h3>
+      <p>make animation production interesting</p>
+      <div class="footer-links">
+        <a href="#">About us</a>
+        <a href="#">Help center</a>
+        <a href="#">Contact us</a>
+        <a href="#">Privacy policy</a>
+      </div>
+      <p style="margin-top: 2rem; opacity: 0.7; font-size: 0.9rem;">&copy; 2025 TVIris.</p>
+    </div>
+  </footer>
+</body>
+</html>
